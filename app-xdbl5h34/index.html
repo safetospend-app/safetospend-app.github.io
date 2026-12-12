@@ -254,7 +254,7 @@ header.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
   .cal{gap:4px}
   .cell{min-height:58px;padding:5px;border-radius:12px}
   .cell .n{width:22px;height:22px;font-size:12px}
-  .ev{font-size:0;padding:0;height:5px;border-left:0;border-radius:3px}
+  .ev{font-size:0;padding:0;height:5px;border-left:0;border-radius:3px;background:var(--c)!important;opacity:.7}
   .more{display:none}
   .mhero{grid-template-columns:1fr;padding:22px}
   .mhero .big{font-size:46px}
@@ -484,7 +484,7 @@ V.calendar=()=>{
   for(let i=0;i<7;i++)h+=`<div class="wd">${WD[(i+S.settings.weekStart)%7]}</div>`;
   const weeks=Math.ceil((off+new Date(Y,M,0).getDate())/7);
   for(let i=0;i<weeks*7;i++){const evs=S.events.filter(e=>e.date===cur).sort(byTime);
-    h+=`<div class="cell tile${ym(cur)!==ui.calMonth?' out':''}${cur===t?' today':''}" data-a="addEvent" data-k="${cur}"><span class="n">${parse(cur).getDate()}</span>${evs.slice(0,3).map(e=>`<div class="ev" style="border-left-color:${e.color};background:color-mix(in srgb,${e.color} 16%,transparent)" data-a="editEvent" data-id="${e.id}">${e.time?fmtT(e.time)+' ':''}${esc(e.title)}</div>`).join('')}${evs.length>3?`<span class="more">+${evs.length-3} more</span>`:''}</div>`;
+    h+=`<div class="cell tile${ym(cur)!==ui.calMonth?' out':''}${cur===t?' today':''}" data-a="addEvent" data-k="${cur}"><span class="n">${parse(cur).getDate()}</span>${evs.slice(0,3).map(e=>`<div class="ev" style="--c:${e.color};border-left-color:${e.color};background:color-mix(in srgb,${e.color} 16%,transparent)" data-a="editEvent" data-id="${e.id}">${e.time?fmtT(e.time)+' ':''}${esc(e.title)}</div>`).join('')}${evs.length>3?`<span class="more">+${evs.length-3} more</span>`:''}</div>`;
     cur=addDays(cur,1);}
   h+='</div></section>';
   const mev=S.events.filter(e=>ym(e.date)===ui.calMonth).sort((a,b)=>a.date.localeCompare(b.date)||byTime(a,b));
