@@ -206,7 +206,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .status{display:flex;gap:6px;flex-wrap:wrap}
 /* coaches */
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.coachc{text-align:left;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.coachc{text-align:left;display:flex;flex-direction:column;gap:10px;transition:.2s;min-width:0;overflow:hidden}
 .coachc:hover{transform:translateY(-2px)}
 .cav{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-size:20px}
 .cav svg{width:22px;height:22px;color:#2b1a35}
@@ -693,7 +693,7 @@ function pGoals(){
 function pCoaches(){
   if(SEL_COACH){const c=coachOf(SEL_COACH);if(c)return coachPage(c)}
   return `<div class="top"><div><div class="sub">12 pocket coaches for every part of your life</div><h1>Coaches</h1></div></div>
-  <div class="cgrid">${COACHES.map(c=>`<button class="card coachc" data-a="coach" data-c="${c.id}"><div class="cav" style="background:${c.c}">${I[c.icon]}</div><div><b style="font-weight:500;font-size:16px">${esc(c.name)}</b><div class="muted sm mt4">${esc(c.intro)}</div></div><div class="chip" style="align-self:flex-start">Today: ${esc(c.ch[dayIdx()%c.ch.length].slice(0,34))}…</div></button>`).join('')}</div>
+  <div class="cgrid">${COACHES.map(c=>`<button class="card coachc" data-a="coach" data-c="${c.id}"><div class="cav" style="background:${c.c}">${I[c.icon]}</div><div><b style="font-weight:500;font-size:16px">${esc(c.name)}</b><div class="muted sm mt4">${esc(c.intro)}</div></div><div class="chip" style="align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">Today: ${esc(c.ch[dayIdx()%c.ch.length])}</div></button>`).join('')}</div>
   <p class="disc mt">Coaches work offline from your own data. They give ideas and questions — not medical, legal or financial advice.</p>`;
 }
 function coachPage(c){
@@ -728,7 +728,7 @@ function pYear(){
 function pMe(){
   const acc=[['pink','#f7a8c8'],['lilac','#bba6ff'],['sky','#8fd3ff'],['mint','#9fe3c4'],['peach','#ffc6a5']];
   return `<div class="top"><div><div class="sub">Profile & settings</div><h1>Me</h1></div></div>
-  <div class="grid"><section class="card"><div class="ch"><h3>Profile</h3></div>
+  <div class="grid" style="align-items:start"><section class="card"><div class="ch"><h3>Profile</h3></div>
    <label class="fl"><span>Your name</span><input class="in" id="mname" data-c="name" value="${esc(S.name)}" maxlength="30" placeholder="What should I call you?"></label>
    <div class="set"><span>Dark mode</span><button class="sw ${S.theme==='dark'?'on':''}" data-a="theme" aria-label="Dark mode"></button></div>
    <div class="set"><span>Accent colour</span><div class="sws">${acc.map(([k,c])=>`<button class="swc ${S.acc===k?'on':''}" style="background:${c}" data-a="acc" data-v="${k}" aria-label="${k}"></button>`).join('')}</div></div>
