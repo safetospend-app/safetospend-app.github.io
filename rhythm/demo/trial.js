@@ -8,11 +8,11 @@
   var DAYS = 3, HOUR = 36e5, LEN = DAYS * 24 * HOUR;
   var NAME = 'rhythm-tr';
   var LOCKED = {
-    groceries: ['Groceries', 'Shopping lists by store and aisle, with what you still need to buy.'],
-    fitness: ['Fitness', 'A weekly workout plan with sets, reps and your streak.'],
+    groceries: ['Groceries', 'Your shopping list sorted by aisle, with quick add for the things you always buy.'],
+    fitness: ['Fitness', 'A weekly workout plan that repeats every week, with your sessions and minutes moved.'],
     notebook: ['Notebook', 'Lined pages you can write and draw on with a pen or your finger.'],
-    money: ['Money', 'Income, expenses, budgets by category and your monthly overview.'],
-    intentions: ['Intentions', 'Daily intentions to tick off, with your streak and a yearly view.']
+    money: ['Money', 'Income, spending and monthly bills, with what is left this month and where it went.'],
+    intentions: ['Intentions', 'The promises you keep to yourself, ticked off day by day.']
   };
 
   /* --- keep the trial start in several places, captured before the demo guard runs --- */
