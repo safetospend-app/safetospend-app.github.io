@@ -1,7 +1,14 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<script src="/demo-guard.js" data-buy="https://thepetalo.etsy.com"></script>
+<script>(function(){var K='orbit-trial-start',D=3*864e5,now=Date.now(),s=0;
+try{s=+localStorage.getItem(K)||0}catch(e){}
+if(!s){var m=document.cookie.match(/(?:^|; )ots=(\d+)/);if(m)s=+m[1]}
+if(!s||s>now){s=now}
+try{localStorage.setItem(K,String(s))}catch(e){}
+try{document.cookie='ots='+s+';max-age=31536000;path=/;SameSite=Lax'}catch(e){}
+window.__orbitTrialEnd=s+D;window.__orbitTrialOver=now>s+D;})();</script>
+<script src="/demo-guard.js" data-buy="https://thepetalo.etsy.com/listing/4645782913"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Orbit — Free Demo</title>
@@ -275,6 +282,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 }
 @media (max-width:420px){.week{grid-template-columns:1fr}.water,.cyc{grid-template-columns:80px 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.lockc{max-width:560px;text-align:center;padding:34px 26px;display:flex;flex-direction:column;align-items:center;gap:10px}.lockc h3{margin:6px 0 0;font-size:20px}.lockc p{margin:0;line-height:1.5}.lockc .btn{margin-top:10px;text-decoration:none}.lockic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--hi,#f7a8c8);color:#1b1530}.ended{min-height:100vh;display:grid;place-items:center;padding:24px;background:#140d22;color:#f6f1ff;font-family:inherit}.endc{max-width:440px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 24px}.endc h2{margin:0 0 10px}.endc p{color:#cfc6ea;line-height:1.5;margin:0 0 10px}.endc .btn{display:inline-block;margin-top:8px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -435,53 +443,29 @@ function cycleInfo(){
 /* ---------- coaches ---------- */
 const COACHES=[
  {id:'money',name:'Money coach',icon:'money',c:'#f6d58a',area:'money',intro:'Small, steady money habits that add up. No judgement, just next steps.',
-  ch:['Write down every purchase today, even the tiny ones.','Have one no-spend day this week.','Move 10% of your last income to savings before you spend.','Cancel one subscription you forgot about.','Plan this week\'s meals before you shop.','Wait 48 hours before any non-essential buy.','Check your balance and write the number down — no guilt, just facts.'],
-  tips:['Pay yourself first: save on payday, not with what is left.','Name your savings goals — named money is harder to spend.','Use a short list when you shop and stick to it.'],
-  q:['What did I spend money on this week that made me truly happy?','Which purchase do I regret, and what was I really feeling?','What is one money goal for the next 30 days?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'fitness',name:'Fitness coach',icon:'body',c:'#f7a8c8',area:'body',intro:'Move a little every day. Consistency beats intensity.',
-  ch:['10 squats every time you fill your water glass.','A 20-minute walk after a meal.','Stretch for 10 minutes before bed.','Take the stairs all day.','Do one full workout, any length.','Walk while you take a phone call.','Try 3 rounds: 10 push-ups, 15 squats, 20 s plank.'],
-  tips:['Put your workout clothes out the night before.','Track it — a ticked box is motivating.','Rest days count. Your body gets stronger while it recovers.'],
-  q:['How did my body feel this week?','What kind of movement do I actually enjoy?','What made it easy — or hard — to move today?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'calm',name:'Meditation coach',icon:'mind',c:'#bba6ff',area:'mind',intro:'One calm minute at a time. Use the Breathe card any time you need it.',
-  ch:['One minute of breathing before you open your phone.','Eat one meal without a screen.','Notice 5 things you can see, 4 you can hear, 3 you can touch.','Phone in another room for the last hour of the day.','Write 3 things you are grateful for.','Take a mindful 10-minute walk — no headphones.','Do the Breathe card three times today.'],
-  tips:['Breathing out longer than in tells your body it is safe.','Same time, same place makes a habit stick.','A busy mind is normal — just come back to the breath.'],
-  q:['What is taking up most space in my mind right now?','When did I feel calm today?','What can I let go of this week?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'sleep',name:'Sleep coach',icon:'moonC',c:'#9fb4ff',area:'body',intro:'Better days start the night before.',
-  ch:['Phone away 30 minutes before bed.','Same wake-up time tomorrow, even if you slept late.','No caffeine after 2 pm today.','Dim the lights one hour before bed.','Get 10 minutes of daylight in the morning.','Write tomorrow\'s to-do list so your mind can rest.','Keep your bedroom cool and dark tonight.'],
-  tips:['Your wake-up time matters more than your bedtime.','Morning light helps you fall asleep at night.','If you cannot sleep after 20 minutes, get up and read.'],
-  q:['What helps me fall asleep faster?','How did I feel when I slept well?','What keeps me up late?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'food',name:'Food & water coach',icon:'food',c:'#9fe3c4',area:'body',intro:'Simple, kind food habits — and enough water.',
-  ch:['Drink a glass of water as soon as you wake up.','Add veggies to lunch.','Eat a protein-rich breakfast.','Cook one meal at home.','Swap one sugary drink for water.','Keep a full water bottle on your desk.','Eat slowly — put the fork down between bites.'],
-  tips:['Tie water to habits: a glass with every meal.','Plan meals so the easy choice is the good choice.','Notice hunger vs boredom before snacking.'],
-  q:['How did food make me feel today?','Which meals gave me the most energy?','What is one easy swap I can make?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'reading',name:'Reading coach',icon:'book',c:'#ffc6a5',area:'growth',intro:'A few pages a day becomes many books a year.',
-  ch:['Read 10 pages before you look at social media.','Carry a book (or e-book) with you today.','Read for 15 minutes in bed instead of scrolling.','Write down one idea from what you read.','Pick your next book now.','Read during lunch.','Tell someone about the book you are reading.'],
-  tips:['20 pages a day is about 25 books a year.','Keep the book where your phone usually is.','It is fine to stop a book you do not enjoy.'],
-  q:['What idea from my reading stuck with me?','What do I want to learn more about?','When is my best reading time?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'focus',name:'Focus coach',icon:'focus',c:'#8fd3ff',area:'work',intro:'Protect your best hours for your most important work.',
-  ch:['Do one 25-minute focus block with your phone away.','Pick the ONE task that would make today a win.','Close all tabs you do not need.','Batch your messages: check them only twice today.','Plan tomorrow before you finish work.','Say no to one thing that is not important.','Take a real break: 10 minutes away from screens.'],
-  tips:['Start with the hardest task while your energy is high.','A clear desk helps a clear mind.','Write down distractions instead of acting on them.'],
-  q:['What was my most focused moment today?','What keeps pulling my attention away?','What would make tomorrow a great work day?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'love',name:'Love coach',icon:'heart',c:'#ff9eb1',area:'love',intro:'Relationships grow with small, regular moments.',
-  ch:['Send a "thinking of you" message to someone.','Call a family member just to chat.','Give one honest compliment today.','Plan a date or a friends\' night.','Listen without checking your phone.','Write a short thank-you note.','Ask someone a real question and really listen.'],
-  tips:['Small daily moments matter more than big gestures.','Put birthdays and plans in your week right away.','Be the one who reaches out first.'],
-  q:['Who made me feel good this week?','Who do I miss?','How can I show love in a way they will feel?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'content',name:'Content coach',icon:'cam',c:'#ffb3cf',area:'work',intro:'Create more with less stress — show up, share, repeat.',
-  ch:['Write 5 post ideas in your notes.','Film one short video — done is better than perfect.','Reply to 5 comments or messages.','Batch-write 3 captions.','Look at your best post and make a new version of it.','Share one behind-the-scenes moment.','Plan your posts for the week.'],
-  tips:['Keep an idea list so you never start from zero.','One idea can become a video, a post and a story.','Consistency beats going viral once.'],
-  q:['What topic do I love talking about?','What did people like most this month?','What is stopping me from posting more?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'career',name:'Career coach',icon:'growth',c:'#c9b6ff',area:'growth',intro:'Grow your skills and your path, one step at a time.',
-  ch:['Spend 20 minutes learning a skill you want.','Update one line of your CV or profile.','Message someone you admire in your field.','Write down a win from this week.','Ask for feedback on something you did.','Read one article about your industry.','Write where you want to be in one year.'],
-  tips:['Keep a "wins" list — it helps for reviews and confidence.','Learning 20 minutes a day adds up to 120 hours a year.','Your network grows by helping others.'],
-  q:['What part of my work gives me energy?','What skill would change the most for me?','What does success look like in one year?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'self',name:'Self-care coach',icon:'spark',c:'#ffd7a8',area:'fun',intro:'You matter too. Make space for joy and rest.',
-  ch:['Do one thing just for fun today.','Take a long shower or bath with no rush.','Go outside for 15 minutes.','Listen to your favourite album start to finish.','Say no to something that drains you.','Do your skincare or a little pampering.','Write down 3 things you like about yourself.'],
-  tips:['Rest is productive.','Plan joy like you plan work.','Notice what fills your cup — and do more of it.'],
-  q:['What made me smile today?','What do I need more of right now?','What would a perfect slow day look like?']},
+  ch:['…'],tips:['…'],q:['…']},
  {id:'home',name:'Home coach',icon:'home',c:'#a8e6cf',area:'home',intro:'A calm home in a few minutes a day.',
-  ch:['10-minute tidy with a timer.','Clear one surface completely.','Do the dishes before bed.','Declutter 10 things.','Plan this week\'s meals.','Make your bed as soon as you get up.','Put one "someday" job on this week\'s plan.'],
-  tips:['A daily reset beats a weekend clean.','Everything needs a home — decide where things live.','Start with the room you see first in the morning.'],
-  q:['Which space makes me feel calm?','What job do I keep avoiding?','How do I want my home to feel?']}
+  ch:['…'],tips:['…'],q:['…']}
 ];
 function insight(c){
   const t=today();const ks=[...Array(7)].map((_,i)=>addD(t,-i));const ds=ks.map(peek);
@@ -510,7 +494,7 @@ function renderNav(){
   <div class="sb-foot">${S.name?'Hi, '+esc(S.name)+' 🌸':'Your life, in one orbit'}</div>`;
   $('#mnav').innerHTML=items;
 }
-function render(){
+function render(){if(window.__orbitTrialOver){document.body.innerHTML='<div class="ended"><div class="endc"><h2>Your free demo has ended</h2><p>Thank you for trying The Orbit. The 3-day demo is over on this device.</p><p>Get the full app to keep planning: every page, your data saved, backup and offline use.</p><a class="btn pri" href="'+buyUrl()+'" target="_blank" rel="noopener">Get the full app</a></div></div>';return}
   document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.acc=S.acc;
   if(!NAV.find(n=>n[0]===PAGE))PAGE='today';
   renderNav();
@@ -520,6 +504,19 @@ function render(){
 }
 function rerender(){const f=document.activeElement&&document.activeElement.id;render();if(f){const el=document.getElementById(f);if(el)el.focus()}}
 /* --- today --- */
+
+const DEMO_LOCK={goals:['Goals · life wheel','Rate 8 life areas, set goals, milestones and daily habits for each one.'],
+ coaches:['12 pocket coaches','Money, fitness, sleep, focus, love, self-care and more — a daily challenge, tips and questions for each.'],
+ notes:['Notes & journal','Write, search and pin your notes and journal entries.'],
+ year:['Year in pixels','One square for every day of the year, coloured by your mood.'],
+ me:['Settings & backup','Your name, accent colours, daily goals, Today layout, backup and restore.']};
+function buyUrl(){const s=document.querySelector('script[data-buy]');return (s&&s.getAttribute('data-buy'))||'https://thepetalo.etsy.com'}
+function trialLeft(){const e=window.__orbitTrialEnd||0;return Math.max(1,Math.ceil((e-Date.now())/864e5))}
+function lockPage(k){const t=DEMO_LOCK[k]||DEMO_LOCK.goals;
+ return `<div class="top"><div><div class="sub">Free demo</div><h1>${esc(t[0])}</h1></div></div>
+ <section class="card lockc"><div class="lockic">${I.pin||''}</div><h3>This part is in the full app</h3><p class="muted">${esc(t[1])}</p>
+ <p class="muted sm">In the free demo you can try <b>Today</b> and <b>My week</b> for 3 days (${trialLeft()} day${trialLeft()===1?'':'s'} left).</p>
+ <a class="btn pri" href="${buyUrl()}" target="_blank" rel="noopener">Get the full app</a></section>`}
 function pToday(){
   const isT=VIEW===today();
   const head=`<div class="top"><div><div class="sub">${isT?fmtD(VIEW):'Looking back'}</div><h1>${isT?greet()+(S.name?', '+esc(S.name):''):fmtD(VIEW)}</h1></div>
@@ -665,83 +662,16 @@ function pWeek(){
   <div class="week">${cols}</div>`;
 }
 /* --- goals --- */
-function pGoals(){
-  const A=S.areas,n=A.length,cx=210,cy=210,R=170;let sl='',grid='';
-  for(let r=1;r<=10;r++)grid+=`<circle cx="${cx}" cy="${cy}" r="${R*r/10}" fill="none" stroke="var(--line)" stroke-width="${r===10?1.5:.7}"/>`;
-  A.forEach((a,i)=>{const a0=-Math.PI/2+i*2*Math.PI/n+.02,a1=-Math.PI/2+(i+1)*2*Math.PI/n-.02,r=R*clamp(a.score,0,10)/10;
-    const p=(ang,rr)=>`${(cx+rr*Math.cos(ang)).toFixed(1)} ${(cy+rr*Math.sin(ang)).toFixed(1)}`;
-    sl+=`<path class="sl" data-a="gsel" data-id="${a.id}" d="M${cx} ${cy} L${p(a0,r)} A${r} ${r} 0 0 1 ${p(a1,r)} Z" fill="${a.color}" opacity="${a.id===SEL_AREA?1:.72}" stroke="${a.id===SEL_AREA?'#fff':'none'}" stroke-width="2"/>`;
-    const am=(a0+a1)/2;sl+=`<text x="${(cx+(R+22)*Math.cos(am)).toFixed(1)}" y="${(cy+(R+22)*Math.sin(am)+4).toFixed(1)}" text-anchor="middle" font-size="12" fill="var(--ink2)" font-family="Outfit">${esc(a.name.split(' ')[0])}</text>`});
-  const avg=(A.reduce((s,a)=>s+a.score,0)/n).toFixed(1);
-  const a=A.find(x=>x.id===SEL_AREA)||A[0];SEL_AREA=a.id;const c=coachOf(a.coach);
-  return `<div class="top"><div><div class="sub">Life wheel · balance ${avg}/10</div><h1>Goals</h1></div><button class="btn sm" data-a="aadd">${I.plus}Life area</button></div>
-  <div class="goals"><section class="card"><svg class="wheel" viewBox="-10 -10 440 440">${grid}${sl}<circle cx="${cx}" cy="${cy}" r="34" fill="var(--bg2)" stroke="var(--line2)"/><text x="${cx}" y="${cy+2}" text-anchor="middle" font-size="20" fill="var(--ink)" font-family="Outfit">${avg}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="9" fill="var(--muted)" font-family="Outfit">balance</text></svg>
-   <div class="leg mt">${A.map(x=>`<button class="${x.id===a.id?'on':''}" data-a="gsel" data-id="${x.id}"><i class="dot" style="background:${x.color}"></i><span class="grow">${esc(x.name)}</span><span class="muted xs">${x.score}/10</span></button>`).join('')}</div>
-   <p class="disc mt8">Tap a slice. Rate each area from 1 to 10 — the wheel shows where your life feels full and where it needs love.</p></section>
-  <section class="card"><div class="ch"><div class="ico" style="background:${a.color}33;color:${a.color}">${I[a.icon]||I.star}</div><h3 style="font-size:20px">${esc(a.name)}</h3><button class="ib" style="margin-left:auto" data-a="aedit" data-id="${a.id}" aria-label="Edit area">${I.edit}</button></div>
-   <label class="fl"><span>My goal</span><input class="in" id="ag-${a.id}" data-c="agoal" data-id="${a.id}" value="${esc(a.goal)}" maxlength="90" placeholder="What do you want in this area?"></label>
-   <div class="fl"><span>How full does it feel? <b style="color:var(--ink)">${a.score}/10</b></span><input type="range" min="1" max="10" value="${a.score}" data-c="ascore" data-id="${a.id}" aria-label="Score for ${esc(a.name)}"></div>
-   <div class="fl"><span>Status</span><div class="seg">${STATUS.map(s=>`<button class="${a.status===s?'on':''}" data-a="astat" data-id="${a.id}" data-v="${s}">${s}</button>`).join('')}</div></div>
-   <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px;margin-top:6px">
-    <div><div class="muted xs">MILESTONES</div>${a.ms.map(m=>`<div class="ck ${m.done?'done':''}"><button class="box ${m.done?'on':''}" data-a="msd" data-id="${m.id}" aria-label="Mark milestone">${I.check}</button><span class="t">${esc(m.t)}</span><button class="x" data-a="msx" data-id="${m.id}" aria-label="Delete milestone">${I.xx}</button></div>`).join('')||'<div class="empty">Break your goal into steps.</div>'}
-     <form class="add" data-f="ms" data-id="${a.id}"><input class="in" name="t" maxlength="80" placeholder="Add a milestone…" aria-label="New milestone"><button class="btn" aria-label="Add">${I.plus}</button></form></div>
-    <div><div class="muted xs">DAILY HABITS · shown on Today</div>${a.items.map(it=>`<div class="ck"><span class="t">${esc(it.t)}</span><button class="x" data-a="aix" data-aid="${a.id}" data-id="${it.id}" aria-label="Delete habit">${I.xx}</button></div>`).join('')||'<div class="empty">No daily habits yet.</div>'}
-     <form class="add" data-f="aitem" data-id="${a.id}"><input class="in" name="t" maxlength="60" placeholder="Add a daily habit…" aria-label="New daily habit"><button class="btn" aria-label="Add">${I.plus}</button></form></div></div>
-   ${c?`<div class="ins mt"><div class="row sp"><b>${esc(c.name)}</b><button class="btn sm" data-a="coach" data-c="${c.id}">Open coach</button></div><div class="sm mt4">${esc(insight(c))}</div></div>`:''}</section></div>`;
-}
+function pGoals(){return lockPage('goals')}
 /* --- coaches --- */
-function pCoaches(){
-  if(SEL_COACH){const c=coachOf(SEL_COACH);if(c)return coachPage(c)}
-  return `<div class="top"><div><div class="sub">12 pocket coaches for every part of your life</div><h1>Coaches</h1></div></div>
-  <div class="cgrid">${COACHES.map(c=>`<button class="card coachc" data-a="coach" data-c="${c.id}"><div class="cav" style="background:${c.c}">${I[c.icon]}</div><div><b style="font-weight:500;font-size:16px">${esc(c.name)}</b><div class="muted sm mt4">${esc(c.intro)}</div></div><div class="chip" style="align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">Today: ${esc(c.ch[dayIdx()%c.ch.length])}</div></button>`).join('')}</div>
-  <p class="disc mt">Coaches work offline from your own data. They give ideas and questions — not medical, legal or financial advice.</p>`;
-}
-function coachPage(c){
-  const t=today(),di=dayIdx();const chall=c.ch[di%c.ch.length];const q=c.q[di%c.q.length];
-  const done=(S.refl[c.id+':done']||'')===t;const log=(S.refl[c.id]||[]).slice().reverse();
-  return `<div class="top"><div><button class="lnk" data-a="cback">← All coaches</button><h1 class="row mt8" style="gap:12px"><span class="cav" style="background:${c.c};width:42px;height:42px">${I[c.icon]}</span>${esc(c.name)}</h1></div></div>
-  <div class="grid"><section class="card span2"><div class="ins"><div class="xs muted">FROM YOUR DATA</div><div class="mt4" style="font-size:16px">${esc(insight(c))}</div></div>
-   <div class="mt"><div class="xs muted">TODAY'S CHALLENGE</div><div class="row sp mt4 wrap" style="gap:12px"><div style="font-size:19px;font-weight:500" class="grow">${esc(chall)}</div>${done?'<span class="chip">✓ Done today</span>':`<button class="btn pri" data-a="cdone" data-c="${c.id}">${I.check}I did it</button>`}</div></div>
-   <div class="mt"><div class="xs muted">REFLECT</div><div class="mt4" style="font-size:16px">${esc(q)}</div><textarea class="in mt8" id="rf" maxlength="1200" placeholder="Write a few honest lines…"></textarea><div class="row mt8"><button class="btn pri" data-a="rsave" data-c="${c.id}">Save reflection</button><button class="btn" data-a="cnext" data-c="${c.id}">Another question</button></div></div></section>
-  <section class="card"><div class="ch"><h3>Tips</h3></div>${c.tips.map(x=>`<div class="tip">${esc(x)}</div>`).join('')}
-   <div class="ch mt"><h3>My reflections</h3></div>${log.length?log.map((r,i)=>`<div class="tip"><div class="row sp xs muted"><span>${fmtD(r.d)}</span><button class="x" style="opacity:.7" data-a="rdel" data-c="${c.id}" data-i="${log.length-1-i}" aria-label="Delete reflection">${I.xx}</button></div><div class="xs muted mt4">${esc(r.q)}</div><div class="mt4" style="white-space:pre-wrap">${esc(r.t)}</div></div>`).join(''):'<div class="empty">Your saved answers will show here.</div>'}</section></div>`;
-}
+function pCoaches(){return lockPage('coaches')}
+function coachPage(c){return lockPage('coaches')}
 /* --- notes --- */
-function pNotes(){
-  const q=NOTE_Q.toLowerCase();const list=S.notes.filter(n=>!q||(n.title+' '+n.body).toLowerCase().includes(q)).sort((a,b)=>(b.pin-a.pin)||(b.d>a.d?1:b.d<a.d?-1:0));
-  if(!SEL_NOTE||!S.notes.find(n=>n.id===SEL_NOTE))SEL_NOTE=list[0]&&list[0].id;const n=S.notes.find(x=>x.id===SEL_NOTE);
-  return `<div class="top"><div><div class="sub">${S.notes.length} note${S.notes.length===1?'':'s'}</div><h1>Notes</h1></div><button class="btn pri" data-a="nnew">${I.plus}New note</button></div>
-  <div class="notes"><section class="card"><div class="row"><input class="in" id="nq" data-c="nq" placeholder="Search notes…" value="${esc(NOTE_Q)}" aria-label="Search notes"></div><div class="nl mt8">${list.map(x=>`<button class="ni ${x.id===SEL_NOTE?'on':''}" data-a="nsel" data-id="${x.id}"><b>${x.pin?'📌 ':''}${esc(x.title||'Untitled')}</b><span>${fmtD(x.d)} · ${esc(x.body.slice(0,60))}</span></button>`).join('')||'<div class="empty">No notes found.</div>'}</div></section>
-  <section class="card">${n?`<div class="row sp"><span class="muted xs">${fmtD(n.d)}</span><div class="row"><button class="btn sm ${n.pin?'pri':''}" data-a="npin">${I.pin}${n.pin?'Pinned':'Pin'}</button><button class="btn sm" data-a="ndel">${I.trash}Delete</button></div></div>
-   <input class="ttl" id="nt" data-c="ntitle" value="${esc(n.title)}" placeholder="Title" maxlength="80" aria-label="Note title"><textarea class="nbody" id="nb" data-c="nbody" placeholder="Start writing…" aria-label="Note text">${esc(n.body)}</textarea>`:'<div class="empty">Create your first note.</div>'}</section></div>`;
-}
+function pNotes(){return lockPage('notes')}
 /* --- year --- */
-function pYear(){
-  const y=new Date().getFullYear(),t=today();let rows='<span></span>'+[...Array(31)].map((_,i)=>`<span style="text-align:center">${(i+1)%5===0||i===0?i+1:''}</span>`).join('');
-  const cnt=[0,0,0,0,0,0];
-  for(let m=0;m<12;m++){rows+=`<span>${MN[m]}</span>`;const dim=new Date(y,m+1,0).getDate();for(let d=1;d<=31;d++){if(d>dim){rows+='<i class="na"></i>';continue}const k=y+'-'+pad(m+1)+'-'+pad(d);const mo=peek(k).mood;if(mo)cnt[mo]++;rows+=`<i class="${mo?'m'+mo:''} ${k===t?'tdy':''}" data-a="pix" data-k="${k}" title="${fmtD(k)}" ${k>t?'style="opacity:.35;pointer-events:none"':''}></i>`}}
-  const L=['','Low','Meh','Okay','Good','Great'];const tot=cnt.reduce((a,b)=>a+b,0);
-  return `<div class="top"><div><div class="sub">One pixel per day, coloured by your mood</div><h1>${y} in pixels</h1></div></div>
-  <section class="card"><div class="px">${rows}</div><div class="row wrap mt" style="gap:16px">${[1,2,3,4,5].map(m=>`<span class="row sm"><i class="dot m${m}" style="width:14px;height:14px;border-radius:4px"></i>${L[m]} <span class="muted">${cnt[m]}</span></span>`).join('')}<span class="muted sm" style="margin-left:auto">${tot} day${tot===1?'':'s'} logged · tap a past day to colour it</span></div></section>`;
-}
+function pYear(){return lockPage('year')}
 /* --- me --- */
-function pMe(){
-  const acc=[['pink','#f7a8c8'],['lilac','#bba6ff'],['sky','#8fd3ff'],['mint','#9fe3c4'],['peach','#ffc6a5']];
-  return `<div class="top"><div><div class="sub">Profile & settings</div><h1>Me</h1></div></div>
-  <div class="grid" style="align-items:start"><section class="card"><div class="ch"><h3>Profile</h3></div>
-   <label class="fl"><span>Your name</span><input class="in" id="mname" data-c="name" value="${esc(S.name)}" maxlength="30" placeholder="What should I call you?"></label>
-   <div class="set"><span>Dark mode</span><button class="sw ${S.theme==='dark'?'on':''}" data-a="theme" aria-label="Dark mode"></button></div>
-   <div class="set"><span>Accent colour</span><div class="sws">${acc.map(([k,c])=>`<button class="swc ${S.acc===k?'on':''}" style="background:${c}" data-a="acc" data-v="${k}" aria-label="${k}"></button>`).join('')}</div></div>
-   <div class="set"><span>Cycle tracking</span><button class="sw ${S.set.cycle?'on':''}" data-a="cyct" aria-label="Cycle tracking"></button></div></section>
-  <section class="card"><div class="ch"><h3>Daily goals</h3></div>
-   ${[['water','Water goal (ml)',250,10000,250],['glass','Glass size (ml)',50,1000,50],['bottle','Bottle size (ml)',100,3000,50],['read','Reading goal (pages)',1,500,1],['steps','Steps goal',500,50000,500],['sleepMin','Sleep goal — from (hours)',3,12,.5],['sleepMax','Sleep goal — to (hours)',4,14,.5]].map(([k,l,mn,mx,st])=>`<label class="set"><span>${l}</span><input class="in" type="number" min="${mn}" max="${mx}" step="${st}" value="${S.set[k]}" data-c="set" data-k="${k}" style="max-width:110px"></label>`).join('')}</section>
-  <section class="card"><div class="ch"><h3>Today layout</h3></div><p class="muted sm" style="margin-top:-4px">Choose which cards show on Today.</p>
-   ${S.lay.map((l,i)=>`<div class="lay"><span class="grow">${esc((WIDGETS.find(w=>w[0]===l.k)||[0,l.k])[1])}</span><button class="ib" data-a="mv" data-i="${i}" data-n="-1" aria-label="Move up">${I.up}</button><button class="ib" data-a="mv" data-i="${i}" data-n="1" aria-label="Move down">${I.down}</button><button class="sw ${l.on?'on':''}" data-a="lay" data-i="${i}" aria-label="Show"></button></div>`).join('')}</section>
-  <section class="card span2"><div class="ch"><h3>Your data</h3></div><p class="muted sm" style="margin-top:-4px">Everything stays on this device — no account, no cloud. Make a backup now and then, and use it to move to a new device.</p>
-   <div class="row wrap"><button class="btn" data-a="exp">${I.dl}Download backup</button><button class="btn" data-a="imp">${I.ul}Restore backup</button><button class="btn" data-a="reset" style="color:#ff8aa5">${I.trash}Erase everything</button></div>
-   <input type="file" id="impf" accept=".json,application/json" class="hide"></section>
-  <section class="card"><div class="ch"><h3>Install the app</h3></div><p class="muted sm" style="margin-top:-4px"><b>iPhone / iPad:</b> Safari → Share → Add to Home Screen.<br><b>Android / Chrome:</b> menu ⋮ → Install app.<br><b>Computer:</b> the install icon in the address bar.<br>Then it works offline, like a normal app.</p></section></div>`;
-}
+function pMe(){return lockPage('me')}
 
 /* ---------- modal & toast ---------- */
 let MS=null;
@@ -847,7 +777,7 @@ document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();const
 let NT;
 document.addEventListener('input',e=>{const el=e.target,c=el.dataset.c;if(!c)return;
   if(c==='ntitle'||c==='nbody'){const n=S.notes.find(x=>x.id===SEL_NOTE);if(!n)return;n[c==='ntitle'?'title':'body']=el.value;n.d=today();clearTimeout(NT);NT=setTimeout(()=>{save();const li=document.querySelector('.ni.on');if(li)li.innerHTML=`<b>${n.pin?'📌 ':''}${esc(n.title||'Untitled')}</b><span>${fmtD(n.d)} · ${esc(n.body.slice(0,60))}</span>`},300);return}
-  if(c==='nq'){NOTE_Q=el.value;rerender();const q=$('#nq');q.setSelectionRange(q.value.length,q.value.length);return}
+  if(c==='nq'){NOTE_Q=el.value;rerender();const q=$('#nq');if(q)q.setSelectionRange(q.value.length,q.value.length);return}
   if(c==='sleep'){const d=day();d.sleep=+el.value;delete d.bed;delete d.wake;save();const card=el.closest('.card');const v=card.querySelector('.v');if(v)v.innerHTML=dm(fmtH(d.sleep),{r:2.2,g:6,color:'var(--hi)',glow:'rgba(246,231,168,.6)'});const N=44;card.querySelectorAll('.gauge line').forEach((ln,i)=>ln.setAttribute('stroke',i/(N-1)<=d.sleep/12?'url(#sg)':'var(--line2)'));return}
   if(c==='ascore'){const a=S.areas.find(x=>x.id===el.dataset.id);a.score=+el.value;save();const lb=el.parentNode&&el.parentNode.querySelector('b');if(lb)lb.textContent=a.score+'/10';return}
   if(c==='agoal'){const a=S.areas.find(x=>x.id===el.dataset.id);a.goal=el.value;save();return}
