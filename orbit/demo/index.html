@@ -282,7 +282,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 }
 @media (max-width:420px){.week{grid-template-columns:1fr}.water,.cyc{grid-template-columns:80px 1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.lockc{max-width:560px;text-align:center;padding:34px 26px;display:flex;flex-direction:column;align-items:center;gap:10px}.lockc h3{margin:6px 0 0;font-size:20px}.lockc p{margin:0;line-height:1.5}.lockc .btn{margin-top:10px;text-decoration:none}.lockic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--hi,#f7a8c8);color:#1b1530}.ended{min-height:100vh;display:grid;place-items:center;padding:24px;background:#140d22;color:#f6f1ff;font-family:inherit}.endc{max-width:440px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 24px}.endc h2{margin:0 0 10px}.endc p{color:#cfc6ea;line-height:1.5;margin:0 0 10px}.endc .btn{display:inline-block;margin-top:8px;text-decoration:none}
+.nav[data-p=goals] span::after,.nav[data-p=coaches] span::after,.nav[data-p=notes] span::after,.nav[data-p=year] span::after,.nav[data-p=me] span::after{content:" \1F512";font-size:10px;opacity:.55}.lockc{max-width:560px;text-align:center;padding:34px 26px;display:flex;flex-direction:column;align-items:center;gap:10px}.lockc h3{margin:6px 0 0;font-size:20px}.lockc p{margin:0;line-height:1.5}.lockc .btn{margin-top:10px;text-decoration:none}.lockic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--hi,#f7a8c8);color:#1b1530}.ended{min-height:100vh;display:grid;place-items:center;padding:24px;background:#140d22;color:#f6f1ff;font-family:inherit}.endc{max-width:440px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:30px 24px}.endc h2{margin:0 0 10px}.endc p{color:#cfc6ea;line-height:1.5;margin:0 0 10px}.endc .btn{display:inline-block;margin-top:8px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -514,7 +514,7 @@ function buyUrl(){const s=document.querySelector('script[data-buy]');return (s&&
 function trialLeft(){const e=window.__orbitTrialEnd||0;return Math.max(1,Math.ceil((e-Date.now())/864e5))}
 function lockPage(k){const t=DEMO_LOCK[k]||DEMO_LOCK.goals;
  return `<div class="top"><div><div class="sub">Free demo</div><h1>${esc(t[0])}</h1></div></div>
- <section class="card lockc"><div class="lockic">${I.pin||''}</div><h3>This part is in the full app</h3><p class="muted">${esc(t[1])}</p>
+ <section class="card lockc"><div class="lockic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><h3>This part is in the full app</h3><p class="muted">${esc(t[1])}</p>
  <p class="muted sm">In the free demo you can try <b>Today</b> and <b>My week</b> for 3 days (${trialLeft()} day${trialLeft()===1?'':'s'} left).</p>
  <a class="btn pri" href="${buyUrl()}" target="_blank" rel="noopener">Get the full app</a></section>`}
 function pToday(){
