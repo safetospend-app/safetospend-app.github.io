@@ -1,5 +1,5 @@
 /* The Lagoon: offline support */
-const VERSION = 'the-lagoon-v1.0.0-1x8uu01';
+const VERSION = 'the-lagoon-v1.0.0-12vft1j';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/unbounded.woff2', './fonts/figtree.woff2', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('the-lagoon') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
