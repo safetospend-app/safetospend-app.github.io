@@ -7,8 +7,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#1b1656",
-  "theme_color": "#1b1656",
+  "background_color": "#12365c",
+  "theme_color": "#12365c",
   "categories": [
     "finance",
     "productivity"

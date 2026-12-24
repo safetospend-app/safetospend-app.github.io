@@ -1,6 +1,6 @@
 /* The Lagoon: offline support */
-const VERSION = 'the-lagoon-v1.0.0-192ijm8';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/unbounded.woff2', './fonts/figtree.woff2', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
+const VERSION = 'the-lagoon-v1.0.0-q417ij';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts/hanken.woff2', './img/jelly-day.webp', './img/jelly-night.webp', './img/mini-a-day.webp', './img/mini-a-night.webp', './img/mini-b-day.webp', './img/mini-b-night.webp', './img/mini-c-day.webp', './img/mini-c-night.webp', './img/mini-z-day.webp', './img/mini-z-night.webp', './img/sea-day-p.webp', './img/sea-day.webp', './img/sea-night-p.webp', './img/sea-night.webp', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('the-lagoon') && x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
