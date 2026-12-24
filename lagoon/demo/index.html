@@ -378,7 +378,7 @@ td .xs{color:var(--ink2);display:block}
 
   /* What really happened: daily simple interest, payments go to interest first, then the balance. */
   function ledger(d, events, today) {
-    var P = d.start.balance, A = d.start.interest || 0, at = num(d.start.date), end = num(today), rows = [], paid = 0, intPaid = 0, acc = 0;
+    var P = d.start.balance, A = d.start.interest || 0, at = num(d.start.date), end = num(today), rows = [], paid = 0, intPaid = 0, acc = 0, U = A; /* U: interest charged and not yet covered by a payment, also after it joins the balance */
     var ev = events.filter(function (e) { return e.debt === d.id; })
       .sort(function (x, y) { return x.date < y.date ? -1 : x.date > y.date ? 1 : (x.t || 0) - (y.t || 0); });
     function step(to) {
@@ -387,20 +387,21 @@ td .xs{color:var(--ink2);display:block}
         if (!isStudent(d) && next <= to) { stop = next; cap = true; }
         if (isStudent(d) && d.cap && d.payStart) { var g = num(d.payStart); if (at < g && g <= to) { stop = g; cap = true; } }
         var i = P * rateDays(d, at, stop) / 36500;
-        A += i; acc += i; at = stop;
-        if (cap) { P += A; A = 0; }
+        A += i; U += i; acc += i; at = stop;
+        if (cap) { P += A; A = 0; if (isStudent(d)) U = 0; }
       }
     }
     ev.forEach(function (e) {
       step(Math.max(at, num(e.date)));
-      P = Math.round(P); A = Math.round(A);
+      P = Math.round(P); A = Math.round(A); U = Math.min(Math.round(U), P + A);
       if (e.type === 'set') {
         var before = P + A;
         if (e.balance >= A) P = e.balance - A; else { P = 0; A = e.balance; }
+        U = Math.min(U, P + A);
         rows.push({ e: e, interest: 0, principal: 0, diff: e.balance - before, after: P + A });
       } else {
-        var x = Math.min(e.amount, P + A), i = Math.min(x, A);
-        A -= i; P -= x - i; paid += x; intPaid += i;
+        var x = Math.min(e.amount, P + A), a = Math.min(x, A), i = Math.min(x, U);
+        A -= a; P -= x - a; U -= i; paid += x; intPaid += i;
         rows.push({ e: e, interest: i, principal: x - i, over: e.amount - x, after: P + A });
       }
     });
@@ -931,7 +932,7 @@ function chart(c) {
   var X = function (i) { return L + (W - L - R) * i / (n - 1 || 1); }, Y = function (v) { return T + (H - T - B) * (1 - v / top); };
   function line(a) { return a.slice(0, n).map(function (r, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r.left).toFixed(1); }).join(''); }
   var step = nice(top / 100 / 3) * 100, g = ''; for (var v = step; v < top; v += step) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="var(--line)"/><text x="' + L + '" y="' + (Y(v) - 5).toFixed(1) + '">' + money(v, 1) + '</text>';
-  var ys = '', every = [1, 2, 3, 6, 12, 24, 36, 60, 120, 240, 600].filter(function (q) { return X(q) - X(0) >= 78; })[0] || 600; for (var i = 0; i < n; i += every) if (X(i) < W - 32) ys += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i ? 'middle' : 'start') + '">' + mys(E.mkAdd(c.k, i)) + '</text>';
+  var ys = '', every = [1, 2, 3, 6, 12, 24, 36, 60, 120, 240, 600].filter(function (q) { return X(q) - X(0) >= 100; })[0] || 600; for (var i = 0; i < n; i += every) if (X(i) < W - 32) ys += '<text x="' + X(i).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="' + (i ? 'middle' : 'start') + '">' + mys(E.mkAdd(c.k, i)) + '</text>';
   return '<div class="legend"><span><i class="key" style="background:linear-gradient(90deg,#ff8fc6,#5fd9f5)"></i>Your plan</span><span><i class="key" style="background:var(--ink2)"></i>Minimums only</span></div><div class="chart" data-chart data-n="' + n + '" data-g="' + [W, H, L, R, T, B, top].join() + '"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" tabindex="0" aria-label="Total owed over time. Your plan reaches zero in ' + my(c.plan.end) + (never ? ', minimums only never does.' : ', minimums only in ' + my(c.min.end) + '.') + ' Use the arrow keys to read each month.">' + g + '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--ink2)"/>' + ys + '<path d="' + line(m) + '" fill="none" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="' + line(p) + 'L' + X(0) + ' ' + Y(0) + 'z" fill="url(#fallA)"/><path d="' + line(p) + '" fill="none" stroke="url(#fall)" stroke-width="4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><line data-x y1="' + T + '" y2="' + Y(0) + '" stroke="var(--ink)" visibility="hidden"/><circle data-pt r="7" fill="#fff" stroke="#c58bff" stroke-width="3" visibility="hidden"/></svg><div class="tip" hidden></div></div>';
   function nice(x) { var p10 = Math.pow(10, Math.floor(Math.log(x) / Math.LN10)), f = x / p10; return (f > 5 ? 10 : f > 2 ? 5 : f > 1 ? 2 : 1) * p10; }
 }
@@ -1163,9 +1164,16 @@ function diploma(id, party) {
   var t = dipText(id);
   sheet(party ? (id === 'all' ? 'You’re debt-free!' : 'One down!') : 'Your card', '<div class="dip">' + dipArt(t.c) + '<p class="ttl">' + t.big + '</p><p class="nm">' + esc(t.what) + '</p><p class="num">' + (t.name ? esc(t.name) + ', ' : '') + esc(t.sum) + '<br>' + t.date + '</p></div><div class="dl-f"><button class="btn sec" data-act="close">Done</button><button class="btn" data-act="dipimg" data-id="' + id + '">Save as picture</button></div>');
   if (party) bubbles();
+  if (!DEMO) { pic = null; try { dipImage(id, function (b) { if (b) pic = { id: id, b: b }; }); } catch (x) {} }
 }
-function dipImage(id) {
-  if (DEMO) return upsell(); var t = dipText(id), W = 1080, H = 1350, v = document.createElement('canvas'); v.width = W; v.height = H; var x = v.getContext('2d'), cs = getComputedStyle(document.documentElement);
+var pic = null;
+function savePic(id) {
+  if (DEMO) return upsell();
+  var done = function (b) { if (!b) return toast('The picture didn’t work in this browser. A screenshot works too.'); dlFile(b, 'paid-off.png'); if (!PREVIEW) { shut(); toast('Picture saved to your downloads.'); } };
+  if (pic && pic.id === id) done(pic.b); else dipImage(id, done);
+}
+function dipImage(id, cb) {
+  var t = dipText(id), W = 1080, H = 1350, v = document.createElement('canvas'); v.width = W; v.height = H; var x = v.getContext('2d'), cs = getComputedStyle(document.documentElement);
   document.fonts.load('600 40px Unbounded').then(function () { return document.fonts.load('500 40px Figtree'); }).then(function () {
     var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#b06bc4'); g.addColorStop(.42, '#5a49bd'); g.addColorStop(1, '#1f1a66'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     g = x.createRadialGradient(W / 2, 400, 0, W / 2, 400, 620); g.addColorStop(0, 'rgba(255,190,225,.75)'); g.addColorStop(1, 'rgba(255,190,225,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -1173,7 +1181,7 @@ function dipImage(id) {
     x.textAlign = 'center'; x.fillStyle = '#fff'; function line(s, y, w, size, fam) { do { x.font = w + ' ' + size + 'px ' + fam; size -= 2; } while (x.measureText(s).width > W - 170 && size > 22); x.fillText(s, W / 2, y); }
     line(t.big, 830, 500, 46, 'Unbounded'); line(t.what, 945, 600, 92, 'Unbounded'); line((t.name ? t.name + ', ' : '') + t.sum, 1045, 500, 42, 'Figtree'); line(t.date, 1105, 500, 42, 'Figtree');
     var svg = dipArt(t.c).replace(/<svg([^>]*)>/, function (m, a) { return '<svg xmlns="http://www.w3.org/2000/svg"' + a.replace(/ (width|height|class)="[^"]*"/g, '') + ' width="620" height="620"><defs>' + Z.defs() + '</defs>'; }).replace(/ data-lq/g, '').replace(/calc\(var\(--halo\)\*\.45\)/g, '.2').replace(/var\((--[a-z0-9]+)\)/g, function (m, k) { return cs.getPropertyValue(k).trim() || '#fff'; });
-    var im = new Image(); im.onload = function () { x.drawImage(im, W / 2 - 310, 120, 620, 620); v.toBlob(function (b) { dlFile(b, 'paid-off.png'); if (!PREVIEW) { shut(); toast('Picture saved to your downloads.'); } }); }; im.onerror = function () { toast('The picture didn’t work in this browser. A screenshot works too.'); }; im.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    var im = new Image(); im.onload = function () { x.drawImage(im, W / 2 - 310, 120, 620, 620); v.toBlob(cb); }; im.onerror = function () { cb(null); }; im.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
   });
 }
 
@@ -1225,7 +1233,7 @@ document.addEventListener('click', function (e) {
     close: shut, help: help, add: function () { debtForm(); }, edit: function () { debtForm(id); }, open: function () { if (id) openDebt(id); }, pay: function () { payForm(id); },
     paid: function () { var x = calc().due.filter(function (q) { return q.d.id === id; })[0]; if (x && x.left) logPay(id, x.left, today()); },
     setbal: function () { setBal(id); }, payday: paydayForm, find: findForm, future: futureForm, ics: function () { if (DEMO) return upsell(); if (!calc().live.some(function (d) { return d.min; })) return toast('Add a debt with a monthly payment first.'); dlFile(new Blob([icsText()], { type: 'text/calendar' }), 'debt-due-dates.ics'); toast('Open the file to add the dates to your calendar.'); },
-    backup: backup, restore: function () { $('#file').click(); }, csv: csv, diploma: function () { diploma(id); }, dipimg: function () { dipImage(id); }, print: function () { if (PREVIEW) toast('Printing works in the real app, not in this preview.'); else window.print(); },
+    backup: backup, restore: function () { $('#file').click(); }, csv: csv, diploma: function () { diploma(id); }, dipimg: function () { savePic(id); }, print: function () { if (PREVIEW) toast('Printing works in the real app, not in this preview.'); else window.print(); },
     sample: function () { sample(); save(); lastLv = null; go('home'); },
     own: function () { var n = S.name === 'Maya' ? '' : S.name, c = S.cur, t = S.theme; S = blank(); S.name = n; S.cur = c; S.theme = t; save(); lastLv = null; view = 'home'; render(); window.scrollTo(0, 0); },
     editev: function () { var v = S.events.filter(function (q) { return q.id === id; })[0]; if (v.type === 'set') setBal(v.debt, id); else payForm(null, id); },
