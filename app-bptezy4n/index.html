@@ -64,7 +64,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block}
 .day .n{position:absolute;left:0;right:0;bottom:4px;font-size:14px;line-height:1.25;font-weight:500;color:rgb(255 248 239/.8)}
 .day .n small{display:none}.day.got .n{color:var(--amber);font-weight:600}
 .day.over::after{content:"";position:absolute;inset:-4px 2px 0;border-radius:18px;box-shadow:inset 0 0 0 2px var(--amber);background:rgb(255 194 125/.14)}
-.day.beat .mg{animation:beat .7s ease-out}@keyframes beat{30%{opacity:1}}
+.still *{transition:none!important}.day.beat .mg{animation:beat .7s ease-out}@keyframes beat{30%{opacity:1}}
 
 #listBox{grid-area:4/1;position:relative;border-radius:26px;background:linear-gradient(rgb(255 255 255/.10),rgb(255 255 255/.06));box-shadow:inset 0 0 0 1px var(--edge);overflow:hidden;z-index:2}
 #listHead{display:none}
@@ -783,7 +783,7 @@ function drawDays() {
     ml.innerHTML = SMALL;
     lab.append(dow(d) + (G.wide ? ' ' + fromKey(d).getDate() : ''), el('small')); n.append(ml, el('div', 'mg'), lab, hit); hit.onclick = () => daySheet(d); return n; }));
 }
-function settle() { if ($('#home').hidden) { paint(); return; } G.wide = matchMedia('(min-width:980px) and (min-height:440px)').matches; drawDays(); measure(); arrange(); for (const o of [...R.values(), ...fixed]) { o.y = o.ty; o.v = 0; } lit = -1; wake(); }
+function settle() { if ($('#home').hidden) { paint(); return; } G.wide = matchMedia('(min-width:980px) and (min-height:440px)').matches; drawDays(); $('#days').classList.add('still'); measure(); arrange(); requestAnimationFrame(() => requestAnimationFrame(() => $('#days').classList.remove('still'))); for (const o of [...R.values(), ...fixed]) { o.y = o.ty; o.v = 0; } lit = -1; wake(); }
 week(); S = whole(load() || sample()); const fresh = rollover(); refresh(); chips(); lastCap = capOf(S.charge); shown = S.charge;
 if (!S.hinted) document.body.classList.add('hint');
 settle(); started = true; if (fresh) toast('A new day, a new candle. How much light do you have?');
