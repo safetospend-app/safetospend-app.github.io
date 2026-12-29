@@ -43,7 +43,7 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}img{display:block}
 #flame{position:absolute;left:92px;top:0;width:96px;height:216px;transform-origin:50% 91%;will-change:transform}
 #flame img{width:96px;height:216px;transform-origin:50% 92%;animation:flick 2.9s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:none}14%{transform:scale(.97,1.035) skewX(.8deg)}27%{transform:scale(1.03,.965) skewX(-1.1deg)}41%{transform:scale(.985,1.05) skewX(.5deg)}58%{transform:scale(1.02,.98) skewX(1.2deg)}73%{transform:scale(.98,1.03) skewX(-.7deg)}88%{transform:scale(1.015,.985) skewX(-.2deg)}}
-#glow{position:fixed;left:0;top:0;width:1800px;height:1800px;margin:-900px 0 0 -900px;pointer-events:none;will-change:transform,opacity}
+#glow{position:fixed;left:0;top:0;width:1800px;height:1800px;margin:-900px 0 0 -900px;pointer-events:none;will-change:transform,opacity}#glow.dim{opacity:.36!important}
 #bloom{position:absolute;left:0;top:0;width:360px;height:360px;margin:-180px 0 0 -180px;pointer-events:none;background:radial-gradient(closest-side,rgb(255 247 230/.62),rgb(255 214 160/.36) 24%,rgb(255 170 96/.12) 58%,transparent);will-change:transform}
 #sparks{position:absolute;inset:0;pointer-events:none}#sparks i{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(closest-side,#ffe3b0,rgb(255 190 110/.5) 34%,transparent);animation:drift 9s ease-in-out infinite}
 @keyframes drift{0%,100%{transform:translate(0,14px);opacity:0}30%{opacity:.95}60%{opacity:.5}80%{transform:translate(9px,-26px);opacity:.8}}
@@ -620,7 +620,7 @@ function go(k, back) {
   if (k === page) { (k === 'today' ? scroll : $('#' + k)).scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const from = page; page = k; hideToast();
   if (!back) try { if (k === 'today') { if (history.state && history.state.lantern) history.back(); } else history[from === 'today' ? 'pushState' : 'replaceState']({ lantern: k }, ''); } catch (e) {}
-  $('#home').hidden = k !== 'today'; for (const p of ['week', 'refill', 'patterns']) $('#' + p).hidden = p !== k;
+  $('#home').hidden = k !== 'today'; glow.classList.toggle('dim', k !== 'today'); for (const p of ['week', 'refill', 'patterns']) $('#' + p).hidden = p !== k;
   $$('#nav button').forEach(b => b.dataset.page === k ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   if (k === 'today') settle(); else { paint(); $('#' + k).scrollTo({ top: 0 }); }
 }
