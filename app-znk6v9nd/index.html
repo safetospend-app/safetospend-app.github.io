@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-view="cloud" data-build="app">
+<head>
+<meta charset="utf-8">
+<title>The Vista</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b9a7e4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Vista">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="world" aria-hidden="true"></div>
+<aside id="side" class="gl"></aside>
+<div id="top"></div>
+<main id="main"></main>
+<nav id="dock" aria-label="Main"></nav>
+<dialog id="dlg"></dialog>
+<div id="over" hidden></div>
+<div id="toast" role="status"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="file2" accept="application/json,.json" hidden>
+<script src="data.js"></script>
+<script src="world.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
